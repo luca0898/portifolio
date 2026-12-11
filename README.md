@@ -25,3 +25,8 @@ npm run dev
 ```bash
 npm run build
 ```
+
+### Analytics consent
+`npm run dev` shows the consent dialog on the first visit. Closing the dialog leaves analytics off. Use **Preferências de privacidade** in the footer to reopen it after a choice.
+
+Production builds disable analytics by default. To preview the opt-in flow in a production build, run `PUBLIC_ANALYTICS_ENABLED=true npm run build`, then `npm run preview`. The Pages workflow accepts the same name as a GitHub Actions repository variable. A value of `false` disables measurement and the prompt in either mode.

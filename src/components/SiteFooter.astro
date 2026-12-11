@@ -1,5 +1,20 @@
-<footer class="border-t border-white/10 py-8">
-  <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 text-xs text-slate-400 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
+---
+import { translations } from "../data/translations";
+interface Props {
+  analyticsEnabled: boolean;
+}
+const { analyticsEnabled } = Astro.props;
+---
+
+<footer class="border-t border-white/10 pb-16 pt-8 sm:py-8">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
     <span data-i18n="footer.rights">© 2026 Luca Guiraldello. Todos os direitos reservados.</span>
+    <div class="flex flex-wrap items-center gap-4">
+      <a href="#privacidade" class="py-2 font-medium transition hover:text-emerald-300" data-i18n="privacy.title">{translations.pt["privacy.title"]}</a>
+      {analyticsEnabled && (
+        <button id="privacy-preferences" type="button" hidden aria-haspopup="dialog" aria-controls="analytics-consent" aria-expanded="false"
+          class="rounded-full border border-white/20 px-4 py-2 font-semibold text-slate-200 transition hover:border-emerald-400/70 hover:text-emerald-200" data-i18n="consent.preferences">{translations.pt["consent.preferences"]}</button>
+      )}
+    </div>
   </div>
 </footer>

@@ -1,11 +1,13 @@
 ---
 import "../styles/global.css";
 import AboutSection from "../components/AboutSection.astro";
+import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import CertificationsSection from "../components/CertificationsSection.astro";
 import CvModal from "../components/CvModal.astro";
 import EducationSection from "../components/EducationSection.astro";
 import ExperienceSection from "../components/ExperienceSection.astro";
 import HeroSection from "../components/HeroSection.astro";
+import PrivacyNotice from "../components/PrivacyNotice.astro";
 import ProjectsSection from "../components/ProjectsSection.astro";
 import ReferencesSection from "../components/ReferencesSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -17,6 +19,8 @@ const siteUrl = "https://lucaguiraldello.net";
 const title = "Luca Guiraldello — Fullstack Developer";
 const description = "Portfólio profissional com projetos em .NET, cloud, arquitetura e engenharia de software.";
 const image = `${siteUrl}/images/profile.jpg`;
+const analyticsSetting = import.meta.env.PUBLIC_ANALYTICS_ENABLED;
+const analyticsEnabled = analyticsSetting === undefined ? import.meta.env.DEV : analyticsSetting === "true";
 
 const navItems = [
   { href: "#sobre", key: "nav.about", label: "Sobre" },
@@ -62,20 +66,12 @@ const navItems = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P8SYZSY0R9"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-P8SYZSY0R9');
-    </script>
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased">
     <SiteHeader navItems={navItems} />
+    {analyticsEnabled && <AnalyticsConsent />}
 
-    <main id="topo" class="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:pb-24">
+    <main id="topo" tabindex="-1" class="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:pb-24">
       <HeroSection />
       <AboutSection />
       <ExperienceSection />
@@ -84,11 +80,12 @@ const navItems = [
       <SkillsSection />
       <ProjectsSection />
       <ReferencesSection />
+      <PrivacyNotice {analyticsEnabled} />
     </main>
 
     <CvModal />
 
-    <SiteFooter />
+    <SiteFooter {analyticsEnabled} />
 
     <script define:vars={{ translations }}>
       const toggle = document.getElementById("menu-toggle");
@@ -136,16 +133,24 @@ const navItems = [
         if (langToggleMobile) {
           langToggleMobile.textContent = lang === "en" ? "EN" : "PT";
         }
-        localStorage.setItem("portfolioLanguage", lang);
+        try {
+          localStorage.setItem("portfolioLanguage", lang);
+        } catch {
+          // The language still applies to this page when storage is unavailable.
+        }
       };
 
       const toggleLanguage = () => {
-        const current = localStorage.getItem("portfolioLanguage") || "pt";
-        const next = current === "pt" ? "en" : "pt";
+        const next = document.documentElement.lang === "en" ? "pt" : "en";
         setLanguage(next);
       };
 
-      const initialLang = localStorage.getItem("portfolioLanguage") || "pt";
+      let initialLang = "pt";
+      try {
+        if (localStorage.getItem("portfolioLanguage") === "en") initialLang = "en";
+      } catch {
+        // Keep the Portuguese fallback and initialize the rest of the page.
+      }
       setLanguage(initialLang);
 
       if (toggle && menu) {
@@ -220,7 +225,7 @@ const navItems = [
       });
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && !document.querySelector("dialog:modal")) {
           closeCvModal();
         }
       });

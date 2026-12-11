@@ -1,5 +1,5 @@
 ---
-const { kicker, title, kickerKey, titleKey } = Astro.props;
+const { kicker, title, kickerKey, titleKey, titleId } = Astro.props;
 ---
 
 <div class="space-y-2">
@@ -9,7 +9,7 @@ const { kicker, title, kickerKey, titleKey } = Astro.props;
   >
     {kicker}
   </p>
-  <h2 class="text-2xl font-semibold text-white sm:text-3xl" data-i18n={titleKey}>
+  <h2 id={titleId} class="text-2xl font-semibold text-white sm:text-3xl" data-i18n={titleKey}>
     {title}
   </h2>
 </div>

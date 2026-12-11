@@ -1,0 +1,50 @@
+---
+import { translations } from "../data/translations";
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  analyticsEnabled: boolean;
+}
+const { analyticsEnabled } = Astro.props;
+const pt = translations.pt;
+const cardClass = "space-y-3 rounded-2xl border border-white/10 bg-white/5 p-6 text-sm leading-relaxed text-slate-300";
+const linkClass = "inline-block break-words font-medium text-emerald-300 underline underline-offset-4 transition hover:text-emerald-200";
+---
+
+<section id="privacidade" tabindex="-1" aria-labelledby="privacy-title" class="mt-16 scroll-mt-24 space-y-8">
+  <div class="space-y-2">
+    <SectionHeader kicker={pt["privacy.kicker"]} kickerKey="privacy.kicker" title={pt["privacy.title"]} titleId="privacy-title" titleKey="privacy.title" />
+    <p class="text-sm text-slate-400" data-i18n="privacy.updated">{pt["privacy.updated"]}</p>
+  </div>
+  <div class="grid gap-6 lg:grid-cols-2">
+    <article class={cardClass}>
+      <h3 class="text-lg font-semibold text-white" data-i18n="privacy.audience">{pt["privacy.audience"]}</h3>
+      {analyticsEnabled ? (
+        <>
+          <p data-i18n="privacy.enabled">{pt["privacy.enabled"]}</p>
+          <p data-i18n="privacy.sharing">{pt["privacy.sharing"]}</p>
+          <p data-i18n="privacy.cookies">{pt["privacy.cookies"]}</p>
+          <p data-i18n="privacy.choice">{pt["privacy.choice"]}</p>
+          <a class={linkClass} href="https://policies.google.com/technologies/partner-sites" data-i18n="privacy.google">{pt["privacy.google"]}</a>
+        </>
+      ) : <p data-i18n="privacy.disabled">{pt["privacy.disabled"]}</p>}
+    </article>
+    <article class={cardClass}>
+      <h3 class="text-lg font-semibold text-white" data-i18n="privacy.hosting">{pt["privacy.hosting"]}</h3>
+      <p data-i18n="privacy.host">{pt["privacy.host"]}</p>
+      <a class={linkClass} href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-i18n="privacy.github">{pt["privacy.github"]}</a>
+      <p data-i18n="privacy.email">{pt["privacy.email"]}</p>
+      <a class={linkClass} href="https://privacy.microsoft.com/privacystatement" data-i18n="privacy.microsoft">{pt["privacy.microsoft"]}</a>
+    </article>
+    <article class={cardClass}>
+      <h3 class="text-lg font-semibold text-white" data-i18n="privacy.local">{pt["privacy.local"]}</h3>
+      <p data-i18n="privacy.language">{pt["privacy.language"]}</p>
+      <p data-i18n="privacy.record">{pt["privacy.record"]}</p>
+    </article>
+    <article class={cardClass}>
+      <h3 class="text-lg font-semibold text-white" data-i18n="privacy.rights">{pt["privacy.rights"]}</h3>
+      <p data-i18n="privacy.contact">{pt["privacy.contact"]}</p>
+      <a class={linkClass} href="mailto:lucaguiraldello@hotmail.com">lucaguiraldello@hotmail.com</a>
+    </article>
+  </div>
+</section>
